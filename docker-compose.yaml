@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+
+  user-service:
+    build: ./user-service
+    ports:
+      - "3001:3001"
+
+  book-service:
+    build: ./book-service
+    ports:
+      - "3002:3002"
+
+  borrow-service:
+    build: ./borrow-service
+    ports:
+      - "3003:3003"
+
+  api-gateway:
+    build: ./api-gateway
+    ports:
+      - "3000:3000"
+
+    depends_on:
+      - user-service
+      - book-service
+      - borrow-service
